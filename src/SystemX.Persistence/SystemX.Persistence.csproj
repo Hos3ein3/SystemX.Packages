@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>SystemX.Persistence</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Provider-neutral persistence options, exception classification, seeding, and initialization contracts for SystemX.</Description>
+    <PackageTags>persistence;ddd;cqrs;systemx</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SystemX.SharedKernel\SystemX.SharedKernel.csproj" />
+    <ProjectReference Include="..\SystemX.Application\SystemX.Application.csproj" />
+  </ItemGroup>
+</Project>

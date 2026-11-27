@@ -1,9 +1,17 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/SystemX.Application/SystemX.Application.csproj" />
+    <Project Path="src/SystemX.Persistence/SystemX.Persistence.csproj" />
+    <Project Path="src/SystemX.Persistence.EfCore/SystemX.Persistence.EfCore.csproj" />
     <Project Path="src/SystemX.SharedKernel/SystemX.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/SystemX.SharedKernel.Tests/SystemX.SharedKernel.Tests.csproj" />
+    <Project Path="tests/SystemX.Application.ArchitectureTests/SystemX.Application.ArchitectureTests.csproj" />
+    <Project Path="tests/SystemX.Application.Tests/SystemX.Application.Tests.csproj" />
+    <Project Path="tests/SystemX.Persistence.ArchitectureTests/SystemX.Persistence.ArchitectureTests.csproj" />
+    <Project Path="tests/SystemX.Persistence.EfCore.Tests/SystemX.Persistence.EfCore.Tests.csproj" />
+    <Project Path="tests/SystemX.Persistence.Tests/SystemX.Persistence.Tests.csproj" />
     <Project Path="tests/SystemX.SharedKernel.ArchitectureTests/SystemX.SharedKernel.ArchitectureTests.csproj" />
+    <Project Path="tests/SystemX.SharedKernel.Tests/SystemX.SharedKernel.Tests.csproj" />
   </Folder>
 </Solution>

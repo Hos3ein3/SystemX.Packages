@@ -46,6 +46,23 @@ public sealed class SharedKernelArchitectureTests
         {
             Assert.DoesNotContain(referenced, r => r.Name is not null && r.Name.StartsWith(pkg, StringComparison.OrdinalIgnoreCase));
         }
+
+        // Only Microsoft.Extensions.DependencyInjection.Abstractions / Options / Primitives are allowed among Microsoft.Extensions.*
+        string[] allowedMicrosoftExtensions =
+        [
+            "Microsoft.Extensions.DependencyInjection.Abstractions",
+            "Microsoft.Extensions.Options",
+            "Microsoft.Extensions.Primitives",
+        ];
+
+        foreach (AssemblyName reference in referenced)
+        {
+            if (reference.Name is not null &&
+                reference.Name.StartsWith("Microsoft.Extensions.", StringComparison.OrdinalIgnoreCase))
+            {
+                Assert.Contains(reference.Name, allowedMicrosoftExtensions);
+            }
+        }
     }
 
     [Fact]
@@ -63,6 +80,9 @@ public sealed class SharedKernelArchitectureTests
             typeof(ICacheService),
             typeof(IDistributedLock),
             typeof(IUnitOfWork),
+            typeof(ITransactionalUnitOfWork),
+            typeof(IUnitOfWorkTransaction),
+            typeof(IDomainEventCollector),
             typeof(ISpecificationEvaluator),
         ];
 

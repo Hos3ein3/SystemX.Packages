@@ -1,10 +1,10 @@
 # Specifications & Repositories
 
 ## What is it
-Storage-neutral query specifications (`ISpecification<T>`, `ISpecification<T, TResult>`, `ISingleResultSpecification<T>`, `Specification<T>`, `Specification<T, TResult>`, `SpecificationExtensions`, `SortSpec<T>`, `FieldMap<T>`, `ListSpecification<T>`, `ISpecificationEvaluator`) and repository contracts (`IReadRepository<TEntity>`, `IRepository<TAggregate>`, `IUnitOfWork`).
+Storage-neutral query specifications (`ISpecification<T>`, `ISpecification<T, TResult>`, `ISingleResultSpecification<T>`, `Specification<T>`, `Specification<T, TResult>`, `SpecificationExtensions`, `SortSpec<T>`, `FieldMap<T>`, `ListSpecification<T>`, `ISpecificationEvaluator`) and repository/persistence contracts (`IReadRepository<TEntity>`, `IRepository<TAggregate>`, `IUnitOfWork`, `ITransactionalUnitOfWork`, `IUnitOfWorkTransaction`, `IDomainEventCollector`).
 
 ## Why is it
-Encapsulates query criteria, sorting, paging, and filter opt-outs using `System.Linq.Expressions` without referencing `IQueryable`, EF Core, or MongoDB.
+Encapsulates query criteria, sorting, paging, and filter opt-outs using `System.Linq.Expressions` without referencing `IQueryable`, EF Core, or MongoDB. `IUnitOfWork` stays small; stores without transactions implement only `IUnitOfWork`, while transactional stores implement `ITransactionalUnitOfWork`. `IDomainEventCollector` collects events from tracked `IHasDomainEvents` aggregates and clears them after successful processing.
 
 ## How to use it
 1. Inherit `Specification<T>` or `Specification<T, TResult>` and configure `Where`, `OrderBy`, `Paginate`, `Search`, and `Include`.

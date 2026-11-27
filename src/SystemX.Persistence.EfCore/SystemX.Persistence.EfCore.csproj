@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>SystemX.Persistence.EfCore</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Entity Framework Core DbContext base, marker-driven interceptors, query filters, repositories, unit of work, and outbox/inbox/idempotency stores for SystemX.</Description>
+    <PackageTags>efcore;persistence;ddd;outbox;inbox;multitenancy;systemx</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SystemX.Persistence\SystemX.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+</Project>

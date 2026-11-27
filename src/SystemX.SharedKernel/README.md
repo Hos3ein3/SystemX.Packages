@@ -50,6 +50,21 @@ Use `MarkerConflicts.FindConflicts(typeof(TEntity))` to validate entity marker c
 - **`DomainEventTiming.AfterCommit`**: Handlers run after a successful commit and must only publish through the outbox (`IOutboxStore` / `IIntegrationEventDispatcher`).
 - No domain event handler may call a message broker directly.
 
+## Persistence Contracts
+
+- **`IUnitOfWork`** stays small (`SaveChangesAsync`). Stores without transactions implement only `IUnitOfWork`.
+- **`ITransactionalUnitOfWork`** extends `IUnitOfWork` with `BeginTransactionAsync` returning `IUnitOfWorkTransaction` (`CommitAsync`, `RollbackAsync`, `IsCompleted`).
+- **`IDomainEventCollector`** collects pending `IDomainEvent` instances from tracked `IHasDomainEvents` aggregates and clears them after successful processing.
+
+## Rules for Module Authors (`ISystemXBuilder`)
+
+1. Module extension methods must target `ISystemXBuilder`: `public static ISystemXBuilder AddXxx(this ISystemXBuilder builder, ...)`.
+2. Use `builder.Services` internally.
+3. Always call `builder.TryBeginModule(moduleName)` first and return early if `false`.
+4. Use `TryAdd*` for services the user may replace.
+5. Never register the same service twice; always return `builder`.
+6. Call `builder.RequireModule(requiredModule, requiredBy)` for cross-module dependencies and validate at startup with `serviceProvider.ValidateSystemXRegistrations()`.
+
 ## Documentation
 
 See the [documentation index](../../docs/sharedkernel/index.md) for detailed guides on each area.

@@ -12,4 +12,5 @@
 - [Context & Multi-Tenancy](context-and-tenancy/context-and-tenancy.md)
 - [Value Objects (Experimental)](value-objects/value-objects.md)
 - [Infrastructure Contracts](contracts/infrastructure-contracts.md)
+- [SystemX Builder](dependency-injection/systemx-builder.md)
 - [Type Coverage Matrix](_coverage.md)
