@@ -1,0 +1,25 @@
+## .NET / Visual Studio / Rider
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+*.DotSettings.user
+
+## Packages & test results
+*.nupkg
+*.snupkg
+TestResults/
+coverage/
+*.trx
+
+## Graphify
+graphify-out/
+
+## OS
+.DS_Store
+Thumbs.db

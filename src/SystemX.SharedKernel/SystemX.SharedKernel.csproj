@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>SystemX.SharedKernel</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Reusable DDD, CQRS, Result, Specification, Guard, and Multi-Tenancy building blocks for .NET.</Description>
+    <PackageTags>ddd;cqrs;sharedkernel;result;specification;guard;multitenancy</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

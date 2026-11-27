@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SystemX.SharedKernel/SystemX.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SystemX.SharedKernel.Tests/SystemX.SharedKernel.Tests.csproj" />
+    <Project Path="tests/SystemX.SharedKernel.ArchitectureTests/SystemX.SharedKernel.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>
